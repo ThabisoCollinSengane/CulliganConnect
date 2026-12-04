@@ -1,0 +1,8 @@
+units("mm")
+tag = box(56, 24, 4) | bevel(vertical, 6, segs=6) | bevel(top_rim, 0.8, segs=2)
+  | cut(cyl(3, 10), at=(-22, 0, 0))
+  | mat("plastic", color=(0.09, 0.05, 0.20), roughness=0.6)
+orb = sphere(6.5) | move(-9, 0, 2) | intersect(box(20, 20, 10) | move(-9, 0, 7))
+  | mat("glossy", color=(1.0, 0.42, 0.0), roughness=0.2)
+word = text3d("PULSEFY", height=4.5, depth=1.2) | align(x, min, -1.5) | align(y, center, 0) | align_z0(2)
+  | mat("plastic", color=(0.96, 0.93, 1.0), roughness=0.5)
