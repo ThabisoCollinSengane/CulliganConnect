@@ -1,0 +1,12 @@
+import { readFile, writeFile } from 'node:fs/promises';
+const lib = process.argv[2], name = process.argv[3];
+const { evalPipe, exportMesh } = await import(lib + '/lib/index.mjs');
+const src = await readFile(name + '.forma', 'utf-8');
+const t0 = performance.now();
+const obs = await evalPipe(src, { strict: true });
+console.log(obs.text);
+await writeFile(name + '.png', await exportMesh(src, 'png', { scene: true, size: 900 }));
+await writeFile(name + '.glb', await exportMesh(src, 'glb', { scene: true }));
+await writeFile(name + '.svg', await exportMesh(src, 'svg', { scene: true }));
+await writeFile(name + '.3mf', await exportMesh(src, '3mf', {}));
+console.log('total ms', (performance.now() - t0).toFixed(0));
